@@ -26,7 +26,7 @@
 
     /* Section */
     section{margin-bottom:45px}
-    section h2{font-size:22px;margin-bottom:20px;color:#fff}
+    section h2{font-size:22px;margin-bottom:20px;color:var(--accent);font-weight:700}
 
     /* Skills chips */
     .chips{display:flex;flex-wrap:wrap;gap:10px}
@@ -42,6 +42,11 @@
     .project-card a{color:var(--accent);text-decoration:none;font-size:14px}
 
     footer{text-align:center;color:var(--muted);margin-top:60px;font-size:14px}
+  /* Smooth scroll */
+    html{scroll-behavior:smooth}
+    /* Fade-in animation */
+    .fade{opacity:0;transform:translateY(10px);animation:fadeIn .8s forwards}
+    @keyframes fadeIn{to{opacity:1;transform:translateY(0)}}
   </style>
 </head>
 <body>
@@ -66,13 +71,13 @@
     </header>
 
     <!-- About -->
-    <section>
-      <h2>About Me</h2>
+    <section id="about">
+      <h2>About Me"</h2>
       <p>Multi-talented Senior Mobile Developer with 6+ years of experience in building high-quality Flutter, Android, and iOS applications.</p>
     </section>
 
     <section>
-      <h2>Professional Summary</h2>
+      <h2>Professional Summary"</h2>
       <ul>
         <li>Multi-talented with over 6 years’ experience in the IT industry, involving Analysis, Software design, Development, mobile apps and testing in various domains.</li>
         <li>Building robust, scalable, and visually appealing mobile applications.</li>
@@ -83,8 +88,8 @@
       </ul>
     </section>
 
-    <section>
-      <h2>Experience</h2>
+    <section id="experience">
+      <h2>Experience"</h2>
 
       <h3>Senior Mobile Developer — Horizon Co. Ltd, Riyadh (10/2022 – Present)</h3>
       <ul>
@@ -135,8 +140,8 @@
     </section>
 
     <!-- Projects -->
-    <section>
-      <h2>Projects</h2>
+    <section id="projects">
+      <h2>Projects"</h2>
       <div class="projects">
 
         <!-- SBA -->
@@ -189,7 +194,7 @@
 
         <!-- My City (Hail Municipality) -->
         <div class="project-card">
-          <img src="assets/hail.jpg" alt="My City - Hail Municipality">
+          <img src="assets/مخلف حايل.jpg" alt="My City - Hail Municipality">
           <div class="info">
             <h3>My City (Hail Municipality)</h3>
             <a href="https://github.com/AhmedRezk1997/MyCity" target="_blank">GitHub Repo</a>
@@ -199,13 +204,7 @@
       </div>
     </section>
 
-    <!-- Experience -->
-    <section>
-      <h2>Experience</h2>
-      <p><strong>Senior Mobile Developer — Horizon Co. Ltd (2022 – Present)</strong><br>Developed large-scale apps, API integrations, training on WSO2, and advanced Flutter architectures.</p>
-      <p><strong>Flutter Developer — Algoriza (2021 – 2022)</strong><br>Worked on e-commerce and chat apps, solving legacy issues and publishing apps.</p>
-      <p><strong>Junior Mobile Developer — Betval (2020 – 2021)</strong><br>Android development, Firebase notifications, Maps, and problem-solving.</p>
-    </section>
+   
 
    
   </div>
