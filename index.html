@@ -1,130 +1,161 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Ahmed Rezk — Portfolio</title>
   <style>
-    /* Simple single-file portfolio inspired by the provided reference
-       - Replace assets/profile.jpg with your real photo
-       - This file is production-ready for GitHub Pages (put it in repo root)
-    */
-    :root{--accent:#0b74ff;--bg:#0f1720;--card:#0b1220;--muted:#9aa4b2}
-    *{box-sizing:border-box}
-    body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial;color:#e6eef6;background:linear-gradient(180deg,#071021 0%, #07162a 100%);-webkit-font-smoothing:antialiased}
-    .container{max-width:980px;margin:48px auto;padding:28px}
-    .card{background:rgba(255,255,255,0.03);border-radius:14px;padding:26px;display:grid;grid-template-columns:260px 1fr;gap:24px;align-items:start;box-shadow:0 8px 30px rgba(2,6,23,0.6)}
-    .profile{display:flex;flex-direction:column;align-items:center;text-align:center}
-    .avatar{width:200px;height:200px;border-radius:18px;overflow:hidden;border:4px solid rgba(255,255,255,0.06)}
-    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
-    h1{margin:14px 0 6px;font-size:22px}
-    .role{color:var(--accent);font-weight:600}
-    .meta{color:var(--muted);font-size:14px;margin-bottom:10px}
-    .contact{margin-top:12px;text-align:center}
-    .contact a{display:inline-block;margin:6px 6px;padding:8px 12px;border-radius:8px;background:rgba(255,255,255,0.02);color:#cfe6ff;text-decoration:none;font-size:13px}
-    .content h2{margin-top:0;color:#fff}
-    .section{background:linear-gradient(180deg,rgba(255,255,255,0.015),transparent);padding:16px;border-radius:10px;margin-bottom:14px}
-    .chips{display:flex;flex-wrap:wrap;gap:8px}
-    .chip{background:rgba(255,255,255,0.03);padding:6px 10px;border-radius:999px;font-size:13px;color:var(--muted)}
-    .projects ul{list-style:none;padding:0;margin:0}
-    .projects li{padding:10px;border-radius:8px;margin-bottom:8px;background:rgba(255,255,255,0.02)}
-    .projects a{color:var(--accent);text-decoration:none}
-    footer{margin-top:18px;color:var(--muted);font-size:13px;text-align:center}
-    /* responsive */
-    @media (max-width:760px){.card{grid-template-columns:1fr;gap:12px}.avatar{width:160px;height:160px}}
+    /* Refined layout closely inspired by the reference portfolio */
+    :root {
+      --accent:#00c2ff;
+      --bg:#0a0f1e;
+      --card:#0e152b;
+      --text:#e7ecf5;
+      --muted:#99a1b3;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;font-family:Inter,Arial}
+    body{background:var(--bg);color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased}
+    .container{max-width:1100px;margin:auto;padding:40px 20px}
+
+    /* Header */
+    header{text-align:center;margin-bottom:50px}
+    header img{width:180px;height:180px;border-radius:14px;object-fit:cover;border:4px solid rgba(255,255,255,0.08)}
+    header h1{margin-top:18px;font-size:32px;font-weight:700}
+    header .role{color:var(--accent);font-size:18px;margin-top:6px}
+    header .links a{display:inline-block;margin:6px 10px;color:var(--accent);text-decoration:none;font-size:15px}
+
+    /* Section */
+    section{margin-bottom:45px}
+    section h2{font-size:22px;margin-bottom:20px;color:#fff}
+
+    /* Skills chips */
+    .chips{display:flex;flex-wrap:wrap;gap:10px}
+    .chip{padding:6px 14px;background:rgba(255,255,255,0.05);border-radius:30px;font-size:14px;color:var(--muted)}
+
+    /* Project cards */
+    .projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+    .project-card{background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 0 14px rgba(0,0,0,0.35);transition:0.25s}
+    .project-card:hover{transform:translateY(-4px);box-shadow:0 0 22px rgba(0,0,0,0.55)}
+    .project-card img{width:100%;height:170px;object-fit:cover}
+    .project-card .info{padding:16px}
+    .project-card .info h3{margin:0 0 8px;font-size:18px}
+    .project-card a{color:var(--accent);text-decoration:none;font-size:14px}
+
+    footer{text-align:center;color:var(--muted);margin-top:60px;font-size:14px}
   </style>
 </head>
 <body>
+
   <div class="container">
-    <div class="card">
-      <aside class="profile">
-        <div class="avatar">
-          <!-- Replace assets/profile.jpg with your photo in the repo -->
-          <img src="assets/profile.jpg" alt="Ahmed Rezk">
-        </div>
-        <h1>Ahmed Rezk</h1>
-        <div class="role">Senior Mobile Developer (Flutter)</div>
-        <div class="meta">Riyadh, KSA • faragahmed689@gmail.com • 0542147968</div>
-        <div class="chips">
-          <div class="chip">Flutter</div>
-          <div class="chip">Dart</div>
-          <div class="chip">Firebase</div>
-          <div class="chip">Google Maps</div>
-          <div class="chip">REST APIs</div>
-        </div>
-        <div class="contact">
-          <a href="mailto:faragahmed689@gmail.com">Email</a>
-          <a href="https://linkedin.com/in/ahmed-mohamed-rezk-farag-823153229" target="_blank">LinkedIn</a>
-        </div>
-      </aside>
 
-      <main class="content">
-        <div class="section">
-          <h2>ملف تعريفي</h2>
-          <p>متعدد المهارات مع أكثر من 6 سنوات خبرة في تطوير تطبيقات موبايل (Flutter، Java، Swift، React Native). خبرة في REST APIs، Firebase، Google Maps، Notifications، POS، ERP وأنظمة مصادقة محلية.</p>
-        </div>
+    <!-- Header -->
+    <header>
+      <img src="assets/profile.jpg" alt="Ahmed Rezk">
+      <h1>Ahmed Rezk</h1>
+      <div class="role">Senior Mobile Developer (Flutter)</div>
+      <div class="links">
+        <a href="mailto:faragahmed689@gmail.com">Email</a>
+        <a href="https://linkedin.com/in/ahmed-mohamed-rezk-farag-823153229" target="_blank">LinkedIn</a>
+      </div>
+    </header>
 
-        <div class="section">
-          <h2>الخبرات العملية</h2>
-          <div class="projects">
-            <ul>
-              <li>
-                <strong>Senior Mobile Developer — Horizon Co. Ltd, Riyadh (10/2022 – Present)</strong>
-                <div class="meta">تطوير تطبيقات كاملة، تصميم APIs، تدريب داخلي على WSO2.</div>
-              </li>
-              <li>
-                <strong>Flutter Developer — Algoriza, Egypt (04/2021 – 06/2022)</strong>
-                <div class="meta">تطوير تطبيقات تجارة إلكترونية وشات ونشر على App Store/Play Store.</div>
-              </li>
-              <li>
-                <strong>Junior Mobile Developer — Betval, Egypt (03/2020 – 03/2021)</strong>
-                <div class="meta">خبرة بتعامل مع خرائط Google وإشعارات Firebase وحل مشاكل Android.</div>
-              </li>
-            </ul>
+    <!-- About -->
+    <section>
+      <h2>About Me</h2>
+      <p>Multi-talented Senior Mobile Developer with 6+ years of experience in building high-quality Flutter, Android, and iOS applications. Skilled in REST APIs, Firebase, Google Maps, POS systems, ERP solutions, GIS, and secure authentication methods. Passionate about clean architecture and high-performance mobile experiences.</p>
+    </section>
+
+    <!-- Skills -->
+    <section>
+      <h2>Skills</h2>
+      <div class="chips">
+        <div class="chip">Flutter</div>
+        <div class="chip">Dart</div>
+        <div class="chip">Java</div>
+        <div class="chip">Swift</div>
+        <div class="chip">React Native</div>
+        <div class="chip">Firebase</div>
+        <div class="chip">REST APIs</div>
+        <div class="chip">Google Maps</div>
+        <div class="chip">POS Systems</div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section>
+      <h2>Projects</h2>
+      <div class="projects">
+
+        <!-- SBA -->
+        <div class="project-card">
+          <img src="assets/sba.jpg" alt="SBA App">
+          <div class="info">
+            <h3>SBA App</h3>
+            <a href="https://apps.apple.com/us/app/sba-s/id6550906309" target="_blank">App Store</a><br>
+            <a href="https://play.google.com/store/apps/details?id=com.tanxe.servicessba" target="_blank">Play Store</a>
           </div>
         </div>
 
-        <div class="section">
-          <h2>مشاريع بارزة</h2>
-          <ul>
-            <li><strong>SBA</strong> — App Store / Play Store links available.</li>
-            <li><strong>REGA</strong> — Government app (links included).</li>
-            <li><strong>MY Horizon</strong> — Company portal app.</li>
-            <li><strong>Mini POS</strong> — GitHub: https://github.com/AhmedRezk1997/mini_pos</li>
-          </ul>
-        </div>
-
-        <div class="section">
-          <h2>المهارات</h2>
-          <div class="chips" style="margin-top:8px">
-            <div class="chip">Dart</div>
-            <div class="chip">Java</div>
-            <div class="chip">C#</div>
-            <div class="chip">Flutter</div>
-            <div class="chip">GetX / Bloc</div>
-            <div class="chip">Firebase</div>
+        <!-- REGA -->
+        <div class="project-card">
+          <img src="assets/horizon.jpg" alt="REGA App">
+          <div class="info">
+            <h3>REGA App</h3>
+            <a href="https://apps.apple.com/us/app/rega-hc/id6741729697" target="_blank">App Store</a><br>
+            <a href="https://play.google.com/store/apps/details?id=sa.gov.rega.regaservices" target="_blank">Play Store</a>
           </div>
         </div>
 
-        <div class="section">
-          <h2>تعليم و لغات</h2>
-          <p>Bachelor of Computers and Information – 2019</p>
-          <p>Arabic — Native • English — Very Good</p>
+        <!-- My Horizon -->
+        <div class="project-card">
+          <img src="assets/horizon.jpg" alt="My Horizon App">
+          <div class="info">
+            <h3>My Horizon App</h3>
+            <a href="https://apps.apple.com/us/app/horizon-services/id6736877731" target="_blank">App Store</a><br>
+            <a href="https://play.google.com/store/apps/details?id=com.tanxe.horizonportal" target="_blank">Play Store</a>
+          </div>
         </div>
 
-       
-      </main>
-    </div>
+        <!-- Medex / Medical App -->
+        <div class="project-card">
+          <img src="assets/medical app.jpg" alt="Medical App">
+          <div class="info">
+            <h3>Medex Medical App</h3>
+            <a href="https://apps.apple.com/us/app/adel-care-app/id6737806081" target="_blank">App Store</a>
+          </div>
+        </div>
+
+        <!-- Mini POS -->
+        <div class="project-card">
+          <img src="assets/mini pos.png" alt="Mini POS App">
+          <div class="info">
+            <h3>Mini POS</h3>
+            <a href="https://github.com/AhmedRezk1997/mini_pos" target="_blank">GitHub Repo</a>
+          </div>
+        </div>
+
+        <!-- My City (Hail Municipality) -->
+        <div class="project-card">
+          <img src="assets/hail.jpg" alt="My City - Hail Municipality">
+          <div class="info">
+            <h3>My City (Hail Municipality)</h3>
+            <a href="https://github.com/AhmedRezk1997/MyCity" target="_blank">GitHub Repo</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section>
+      <h2>Experience</h2>
+      <p><strong>Senior Mobile Developer — Horizon Co. Ltd (2022 – Present)</strong><br>Developed large-scale apps, API integrations, training on WSO2, and advanced Flutter architectures.</p>
+      <p><strong>Flutter Developer — Algoriza (2021 – 2022)</strong><br>Worked on e-commerce and chat apps, solving legacy issues and publishing apps.</p>
+      <p><strong>Junior Mobile Developer — Betval (2020 – 2021)</strong><br>Android development, Firebase notifications, Maps, and problem-solving.</p>
+    </section>
+
+    
+
   </div>
-
-  <script>
-    // small JS touches (fade-in)
-    document.addEventListener('DOMContentLoaded', ()=>{
-      document.querySelectorAll('.card, .section, .avatar').forEach((el,i)=>{
-        el.style.opacity=0;el.style.transform='translateY(8px)';
-        setTimeout(()=>{el.style.transition='all 420ms cubic-bezier(.2,.9,.25,1)';el.style.opacity=1;el.style.transform='translateY(0)';}, 80*i);
-      })
-    })
-  </script>
 </body>
 </html>
