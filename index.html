@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Ahmed Rezk — Portfolio</title>
   <style>
-    /* Refined layout closely inspired by the reference portfolio */
     :root {
       --accent:#00c2ff;
       --bg:#0a0f1e;
@@ -24,8 +23,12 @@
     header .role{color:var(--accent);font-size:18px;margin-top:6px}
     header .links a{display:inline-block;margin:6px 10px;color:var(--accent);text-decoration:none;font-size:15px}
 
+    /* Nav links */
+    nav a{margin:0 14px;color:var(--accent);text-decoration:none;font-size:15px;}
+    nav a.active{border-bottom:2px solid var(--accent);padding-bottom:2px;}
+
     /* Section */
-    section{margin-bottom:45px}
+    section{margin-bottom:45px;padding-left:20px;padding-right:20px}
     section h2{font-size:22px;margin-bottom:20px;color:var(--accent);font-weight:700}
 
     /* Skills chips */
@@ -42,11 +45,16 @@
     .project-card a{color:var(--accent);text-decoration:none;font-size:14px}
 
     footer{text-align:center;color:var(--muted);margin-top:60px;font-size:14px}
-  /* Smooth scroll */
+
+    /* Smooth scroll */
     html{scroll-behavior:smooth}
     /* Fade-in animation */
     .fade{opacity:0;transform:translateY(10px);animation:fadeIn .8s forwards}
     @keyframes fadeIn{to{opacity:1;transform:translateY(0)}}
+
+    /* Personal info in About Me */
+    .personal-info{display:flex;flex-wrap:wrap;gap:20px;margin-top:15px}
+    .personal-info div{flex:1; min-width:180px}
   </style>
 </head>
 <body>
@@ -56,10 +64,10 @@
     <!-- Header -->
     <header>
       <nav style="margin-bottom:25px; text-align:center;">
-        <a href="#about" style="margin:0 14px;color:var(--accent);text-decoration:none;">About</a>
-        <a href="#experience" style="margin:0 14px;color:var(--accent);text-decoration:none;">Experience</a>
-        <a href="#projects" style="margin:0 14px;color:var(--accent);text-decoration:none;">Projects</a>
-        <a href="#certificates" style="margin:0 14px;color:var(--accent);text-decoration:none;">Certificates</a>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#certificates">Certificates</a>
       </nav>
       <img src="assets/profile.jpg" alt="Ahmed Rezk">
       <h1>Ahmed Rezk</h1>
@@ -72,12 +80,18 @@
 
     <!-- About -->
     <section id="about">
-      <h2>About Me"</h2>
+      <h2>About Me</h2>
       <p>Multi-talented Senior Mobile Developer with 6+ years of experience in building high-quality Flutter, Android, and iOS applications.</p>
+
+      <div class="personal-info">
+        <div><strong>Birth Date:</strong> 01/09/1997</div>
+        <div><strong>Education:</strong> Bachelor of Computers and Information — 2019</div>
+        <div><strong>Languages:</strong> Arabic — Native, English — Very Good</div>
+      </div>
     </section>
 
     <section>
-      <h2>Professional Summary"</h2>
+      <h2>Professional Summary</h2>
       <ul>
         <li>Multi-talented with over 6 years’ experience in the IT industry, involving Analysis, Software design, Development, mobile apps and testing in various domains.</li>
         <li>Building robust, scalable, and visually appealing mobile applications.</li>
@@ -89,7 +103,7 @@
     </section>
 
     <section id="experience">
-      <h2>Experience"</h2>
+      <h2>Experience</h2>
 
       <h3>Senior Mobile Developer — Horizon Co. Ltd, Riyadh (10/2022 – Present)</h3>
       <ul>
@@ -123,28 +137,11 @@
       </ul>
     </section>
 
-    <!-- Skills -->
-    <section>
-      <h2>Skills</h2>
-      <div class="chips">
-        <div class="chip">Flutter</div>
-        <div class="chip">Dart</div>
-        <div class="chip">Java</div>
-        <div class="chip">Swift</div>
-        <div class="chip">React Native</div>
-        <div class="chip">Firebase</div>
-        <div class="chip">REST APIs</div>
-        <div class="chip">Google Maps</div>
-        <div class="chip">POS Systems</div>
-      </div>
-    </section>
-
     <!-- Projects -->
     <section id="projects">
-      <h2>Projects"</h2>
+      <h2>Projects</h2>
       <div class="projects">
 
-        <!-- SBA -->
         <div class="project-card">
           <img src="assets/sba.jpg" alt="SBA App">
           <div class="info">
@@ -154,7 +151,6 @@
           </div>
         </div>
 
-        <!-- REGA -->
         <div class="project-card">
           <img src="assets/horizon.jpg" alt="REGA App">
           <div class="info">
@@ -164,7 +160,6 @@
           </div>
         </div>
 
-        <!-- My Horizon -->
         <div class="project-card">
           <img src="assets/horizon.jpg" alt="My Horizon App">
           <div class="info">
@@ -174,7 +169,6 @@
           </div>
         </div>
 
-        <!-- Medex / Medical App -->
         <div class="project-card">
           <img src="assets/medical app.jpg" alt="Medical App">
           <div class="info">
@@ -183,7 +177,6 @@
           </div>
         </div>
 
-        <!-- Mini POS -->
         <div class="project-card">
           <img src="assets/mini pos.png" alt="Mini POS App">
           <div class="info">
@@ -192,9 +185,8 @@
           </div>
         </div>
 
-        <!-- My City (Hail Municipality) -->
         <div class="project-card">
-          <img src="assets/مخلف حايل.jpg" alt="My City - Hail Municipality">
+          <img src="assets/hail.jpg" alt="My City - Hail Municipality">
           <div class="info">
             <h3>My City (Hail Municipality)</h3>
             <a href="https://github.com/AhmedRezk1997/MyCity" target="_blank">GitHub Repo</a>
@@ -204,10 +196,7 @@
       </div>
     </section>
 
-   
-
-   
-  </div>
+    <!-- Core Skills -->
     <section>
       <h2>Core Skills</h2>
       <ul>
@@ -222,11 +211,6 @@
     </section>
 
     <section>
-      <h2>Education</h2>
-      <p>Bachelor of Computers and Information — 2019</p>
-    </section>
-
-    <section>
       <h2>Soft Skills</h2>
       <ul>
         <li>Analytical, Service-Oriented, and Goal-Focused</li>
@@ -236,6 +220,7 @@
       </ul>
     </section>
 
+    <!-- Certificates -->
     <section id="certificates">
       <h2>Certificates</h2>
       <div class="projects">
@@ -258,21 +243,7 @@
       </div>
     </section>
 
-    <section>
-      <h2>Languages</h2>
-      <ul>
-        <li>Arabic — Native</li>
-        <li>English — Very Good</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Additional Information</h2>
-      <ul>
-        <li>Military Status: Single</li>
-        <li>Birth Date: 01/09/1997</li>
-      </ul>
-    </section>
+  </div>
 
 </body>
 </html>
