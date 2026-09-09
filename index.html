@@ -1,269 +1,891 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Ahmed Rezk — Portfolio</title>
-  <style>
-    :root {
-      --accent:#00c2ff;
-      --bg:#0a0f1e;
-      --card:#0e152b;
-      --text:#e7ecf5;
-      --muted:#99a1b3;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmed Rezk — .NET Backend & Senior Flutter Developer</title>
+<meta name="description" content="Ahmed Rezk — .NET Backend Developer and Senior Mobile Developer (Flutter) building apps and APIs for government, healthcare and enterprise clients in Saudi Arabia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b1220;
+    --bg-panel:#101a2b;
+    --bg-panel-2:#0e1626;
+    --line:#1e2a3f;
+    --text:#e7ecf2;
+    --text-dim:#93a1b5;
+    --text-faint:#5f6c81;
+    --accent:#2fa6ff;
+    --accent-soft:rgba(47,166,255,0.14);
+    --warm:#ffb454;
+    --warm-soft:rgba(255,180,84,0.14);
+    --radius:14px;
+    --maxw:1080px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  ul{margin:0;padding:0;list-style:none;}
+  p{margin:0;}
+
+  ::selection{background:var(--accent-soft);color:var(--text);}
+
+  :focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  .wrap{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  /* ---------- NAV ---------- */
+  header.site-nav{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(11,18,32,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:16px 28px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .nav-mark{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    font-size:1.05rem;
+  }
+  .nav-mark span{color:var(--accent);}
+  nav.nav-links{display:flex;gap:28px;}
+  nav.nav-links a{
+    font-size:0.92rem;
+    color:var(--text-dim);
+    transition:color .15s ease;
+  }
+  nav.nav-links a:hover{color:var(--text);}
+  .nav-toggle{display:none;}
+
+  @media (max-width:720px){
+    nav.nav-links{
+      position:absolute;
+      top:100%;
+      left:0;right:0;
+      background:var(--bg-panel);
+      border-bottom:1px solid var(--line);
+      flex-direction:column;
+      padding:12px 28px 20px;
+      gap:14px;
+      display:none;
     }
-    *{box-sizing:border-box;margin:0;padding:0;font-family:Inter,Arial}
-    body{background:var(--bg);color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased}
-    .container{max-width:1100px;margin:auto;padding:40px 20px}
+    nav.nav-links.open{display:flex;}
+    .nav-toggle{
+      display:block;
+      background:none;
+      border:1px solid var(--line);
+      color:var(--text);
+      width:38px;height:34px;
+      border-radius:8px;
+      font-size:1rem;
+    }
+  }
 
-    /* Header */
-    header{text-align:center;margin-bottom:50px}
-    header img{width:180px;height:180px;border-radius:14px;object-fit:cover;border:4px solid rgba(255,255,255,0.08)}
-    header h1{margin-top:18px;font-size:32px;font-weight:700}
-    header .role{color:var(--accent);font-size:18px;margin-top:6px}
-    header .links a{display:inline-block;margin:6px 10px;color:var(--accent);text-decoration:none;font-size:15px}
+  /* ---------- HERO ---------- */
+  section.hero{
+    padding:80px 0 60px;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:56px;
+    align-items:center;
+  }
+  .eyebrow{
+    color:var(--warm);
+    font-size:0.9rem;
+    margin-bottom:14px;
+  }
+  h1.hero-title{
+    font-size:clamp(2.3rem, 5vw, 3.4rem);
+    line-height:1.08;
+  }
+  .hero-role{
+    color:var(--text-dim);
+    font-size:1.15rem;
+    margin-top:14px;
+    max-width:46ch;
+  }
+  .hero-lede{
+    margin-top:20px;
+    color:var(--text-dim);
+    max-width:56ch;
+    font-size:0.98rem;
+  }
+  .hero-stats{
+    display:flex;
+    gap:32px;
+    margin-top:32px;
+    flex-wrap:wrap;
+  }
+  .stat b{
+    display:block;
+    font-family:'Space Grotesk', sans-serif;
+    font-size:1.4rem;
+    color:var(--text);
+  }
+  .stat span{
+    font-size:0.82rem;
+    color:var(--text-faint);
+  }
+  .hero-actions{
+    margin-top:34px;
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:11px 20px;
+    border-radius:10px;
+    font-size:0.92rem;
+    font-weight:500;
+    border:1px solid var(--line);
+    transition:border-color .15s ease, background .15s ease, transform .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn-primary{
+    background:var(--accent);
+    color:#04101f;
+    border-color:var(--accent);
+  }
+  .btn-primary:hover{background:#4ab3ff;}
+  .btn-ghost{
+    color:var(--text-dim);
+    background:transparent;
+  }
+  .btn-ghost:hover{border-color:var(--accent);color:var(--text);}
 
-    /* Nav links */
-    nav a{margin:0 14px;color:var(--accent);text-decoration:none;font-size:15px;}
-    nav a.active{border-bottom:2px solid var(--accent);padding-bottom:2px;}
+  /* phone mock */
+  .phone-wrap{
+    display:flex;
+    justify-content:center;
+  }
+  .phone{
+    width:230px;
+    height:470px;
+    background:var(--bg-panel);
+    border:1px solid var(--line);
+    border-radius:34px;
+    padding:10px;
+    position:relative;
+    box-shadow:0 30px 60px -30px rgba(0,0,0,0.6);
+  }
+  .phone-notch{
+    position:absolute;
+    top:10px; left:50%;
+    transform:translateX(-50%);
+    width:80px;height:18px;
+    background:var(--bg);
+    border-radius:0 0 12px 12px;
+    z-index:3;
+  }
+  .phone-screen{
+    width:100%;height:100%;
+    background:linear-gradient(180deg,#0d1730,#0a1120);
+    border-radius:24px;
+    padding:36px 14px 14px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+    align-content:start;
+  }
+  .phone-status{
+    position:absolute;
+    top:16px; left:26px; right:26px;
+    display:flex;
+    justify-content:space-between;
+    font-size:0.62rem;
+    color:var(--text-faint);
+    font-family:'Space Grotesk', sans-serif;
+    z-index:2;
+  }
+  .app-icon{
+    width:100%;
+    aspect-ratio:1;
+    border-radius:13px;
+    background-size:cover;
+    background-position:center;
+    border:1px solid rgba(255,255,255,0.06);
+    opacity:0;
+    transform:translateY(6px);
+    animation:iconIn .5s ease forwards;
+  }
+  @keyframes iconIn{to{opacity:1;transform:translateY(0);}}
 
-    /* Section */
-    section{margin-bottom:45px;padding-left:20px;padding-right:20px}
-    section h2{font-size:22px;margin-bottom:20px;color:var(--accent);font-weight:700}
+  @media (prefers-reduced-motion:reduce){
+    .app-icon{animation:none;opacity:1;transform:none;}
+  }
 
-    /* Skills chips */
-    .chips{display:flex;flex-wrap:wrap;gap:10px}
-    .chip{padding:6px 14px;background:rgba(255,255,255,0.05);border-radius:30px;font-size:14px;color:var(--muted)}
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;}
+    .phone-wrap{order:-1;}
+    .phone{width:190px;height:390px;}
+  }
 
-    /* Project cards */
-    .projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
-    .project-card{background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 0 14px rgba(0,0,0,0.35);transition:0.25s}
-    .project-card:hover{transform:translateY(-4px);box-shadow:0 0 22px rgba(0,0,0,0.55)}
-    .project-card img{width:100%;height:170px;object-fit:cover}
-    .project-card .info{padding:16px}
-    .project-card .info h3{margin:0 0 8px;font-size:18px}
-    .project-card a{color:var(--accent);text-decoration:none;font-size:14px}
+  /* ---------- SECTION HEADERS ---------- */
+  section{padding:64px 0;border-bottom:1px solid var(--line);}
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    margin-bottom:36px;
+    gap:20px;
+  }
+  .section-head h2{font-size:1.6rem;}
+  .section-head p{color:var(--text-faint);font-size:0.9rem;}
 
-    footer{text-align:center;color:var(--muted);margin-top:60px;font-size:14px}
+  /* ---------- ABOUT ---------- */
+  .about-body{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+  }
+  .about-body p + p{margin-top:14px;}
+  .about-body p{color:var(--text-dim);font-size:0.98rem;}
+  @media (max-width:760px){.about-body{grid-template-columns:1fr;}}
 
-    /* Smooth scroll */
-    html{scroll-behavior:smooth}
-    /* Fade-in animation */
-    .fade{opacity:0;transform:translateY(10px);animation:fadeIn .8s forwards}
-    @keyframes fadeIn{to{opacity:1;transform:translateY(0)}}
+  /* ---------- EXPERIENCE ---------- */
+  .timeline{
+    position:relative;
+    padding-left:26px;
+    border-left:1px solid var(--line);
+  }
+  .tl-item{
+    position:relative;
+    padding-bottom:44px;
+  }
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:'';
+    position:absolute;
+    left:-31px;top:4px;
+    width:9px;height:9px;
+    border-radius:50%;
+    background:var(--accent);
+    border:2px solid var(--bg);
+    box-shadow:0 0 0 2px var(--line);
+  }
+  .tl-head{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    gap:8px;
+    margin-bottom:6px;
+  }
+  .tl-role{font-size:1.05rem;font-weight:600;font-family:'Space Grotesk',sans-serif;}
+  .tl-dates{color:var(--text-faint);font-size:0.85rem;white-space:nowrap;}
+  .tl-company{color:var(--accent);font-size:0.9rem;margin-bottom:10px;}
+  .tl-item ul{margin-top:10px;}
+  .tl-item li{
+    color:var(--text-dim);
+    font-size:0.92rem;
+    padding-left:16px;
+    position:relative;
+    margin-top:6px;
+  }
+  .tl-item li::before{
+    content:'—';
+    position:absolute;left:0;top:0;
+    color:var(--text-faint);
+  }
+  details.subproject{
+    margin-top:14px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:12px 16px;
+    background:var(--bg-panel-2);
+  }
+  details.subproject summary{
+    cursor:pointer;
+    font-family:'Space Grotesk',sans-serif;
+    font-size:0.92rem;
+    color:var(--text);
+    list-style:none;
+  }
+  details.subproject summary::-webkit-details-marker{display:none;}
+  details.subproject summary::after{
+    content:'+';
+    float:right;
+    color:var(--text-faint);
+  }
+  details.subproject[open] summary::after{content:'–';}
+  details.subproject ul{margin-top:12px;}
 
-    /* Personal info in About Me */
-    .personal-info{display:flex;flex-wrap:wrap;gap:20px;margin-top:15px}
-    .personal-info div{flex:1; min-width:180px}
-  </style>
+  /* ---------- PROJECTS ---------- */
+  .project-list{display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;}
+  .project-row{
+    background:var(--bg-panel);
+    padding:22px 22px;
+    display:grid;
+    grid-template-columns:64px 1fr auto;
+    gap:20px;
+    align-items:center;
+  }
+  .proj-icon{
+    width:64px;height:64px;
+    border-radius:16px;
+    background-size:cover;
+    background-position:center;
+    border:1px solid var(--line);
+  }
+  .proj-name{font-size:1.05rem;margin-bottom:4px;}
+  .proj-desc{color:var(--text-dim);font-size:0.88rem;max-width:52ch;}
+  .proj-links{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    justify-content:flex-end;
+  }
+  .pill{
+    font-size:0.78rem;
+    padding:6px 12px;
+    border-radius:20px;
+    border:1px solid var(--line);
+    color:var(--text-dim);
+    white-space:nowrap;
+  }
+  .pill:hover{border-color:var(--accent);color:var(--text);}
+  @media (max-width:640px){
+    .project-row{grid-template-columns:48px 1fr;}
+    .proj-icon{width:48px;height:48px;}
+    .proj-links{grid-column:1 / -1;justify-content:flex-start;margin-top:10px;}
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skill-groups{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:32px 48px;
+  }
+  .skill-group h3{
+    font-size:0.78rem;
+    color:var(--text-faint);
+    font-weight:500;
+    font-family:'IBM Plex Sans',sans-serif;
+    margin-bottom:12px;
+  }
+  .tag-row{display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{
+    font-size:0.83rem;
+    padding:6px 12px;
+    border-radius:8px;
+    background:var(--bg-panel);
+    border:1px solid var(--line);
+    color:var(--text-dim);
+  }
+  @media (max-width:640px){.skill-groups{grid-template-columns:1fr;}}
+
+  /* ---------- CERTIFICATES ---------- */
+  .cert-row{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+  }
+  .cert-item{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    background:var(--bg-panel);
+    cursor:pointer;
+    transition:border-color .15s ease;
+  }
+  .cert-item:hover{border-color:var(--accent);}
+  .cert-item img{width:100%;height:120px;object-fit:cover;}
+  .cert-item p{
+    padding:10px 12px;
+    font-size:0.8rem;
+    color:var(--text-dim);
+  }
+  @media (max-width:760px){.cert-row{grid-template-columns:repeat(2,1fr);}}
+
+  .lightbox{
+    position:fixed;inset:0;
+    background:rgba(5,8,15,0.9);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:100;
+    padding:30px;
+  }
+  .lightbox.open{display:flex;}
+  .lightbox img{max-width:min(700px,90vw);max-height:85vh;border-radius:10px;}
+
+  /* ---------- FOOTER / CONTACT ---------- */
+  footer.contact{
+    padding:70px 0 50px;
+    border-bottom:none;
+  }
+  .contact-inner{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    flex-wrap:wrap;
+    gap:30px;
+  }
+  .contact h2{font-size:1.9rem;max-width:16ch;}
+  .contact-links{display:flex;flex-direction:column;gap:10px;align-items:flex-start;}
+  .contact-links a{color:var(--text-dim);font-size:0.95rem;}
+  .contact-links a:hover{color:var(--accent);}
+  .foot-note{
+    margin-top:50px;
+    color:var(--text-faint);
+    font-size:0.8rem;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+</style>
 </head>
 <body>
 
-  <div class="container">
-
-    <!-- Header -->
-    <header>
-      <nav style="margin-bottom:25px; text-align:center;">
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#certificates">Certificates</a>
-      </nav>
-      <img src="assets/profile.jpg" alt="Ahmed Rezk">
-      <h1>Ahmed Rezk</h1>
-      <div class="role">Senior Mobile Developer (Flutter)</div>
-      <div class="links">
-        <a href="mailto:faragahmed689@gmail.com">Email</a>
-        <a href="https://linkedin.com/in/ahmed-mohamed-rezk-farag-823153229" target="_blank">LinkedIn</a>
-        <a href="https://wa.me/0966542147968" target="_blank">WhatsApp</a>
-    <a href="https://drive.google.com/file/d/1Ydkwy0EoOw7pbxbrZ0syB2hnH1vg4Zqf/view?usp=drive_link" target="_blank">View CV</a>
-      </div>
-    </header>
-
-  
-
-    <section>
-      <h2>Professional Summary</h2>
-      <ul>
-        <li>Multi-talented with over 6 years’ experience in the IT industry, involving Analysis, Software design, Development, mobile apps and testing in various domains.</li>
-        <li>Building robust, scalable, and visually appealing mobile applications.</li>
-        <li>Experience developing mobile apps using Flutter, Java, Swift, and React Native.</li>
-        <li>Experience with RESTful APIs, Firebase, Google Maps, Notifications, POS, ERP, GIS,Payment,local authentication (finger/face), and complex state management.</li>
-        <li>Hands-on experience in backend development using C#, ASP.NET Core Web API, Entity Framework Core, SQL Server, RESTful APIs, JWT authentication and layered architecture. Experienced in designing secure APIs, database-driven services, and integrating backend systems with enterprise mobile applications. </li>li>
-        <li>Experience in front-end development using C#, JavaScript, HTML5, CSS3, and SQL.</li>
-        <li>Passionate about continuous learning and eager to contribute to impactful projects within collaborative teams.</li>
-      </ul>
-    </section>
-
-    <section id="experience">
-      <h2>Experience</h2>
-
-      <h3>Senior Mobile Developer — Horizon Co. Ltd, Riyadh (10/2022 – Present)</h3>
-      <ul>
-        <li>Independently developed multiple full-scale Flutter apps for government and private entities.</li>
-        <li>Applications included features such as RESTful APIs, Firebase, Google Maps ,Payment,Tracing , notifications, POS, ERP, GIS, local authentication (fingerprint/face), and complex state management.</li>
-        <li>Developed apps with RESTful APIs, Firebase, Google Maps, Notifications, POS, ERP, GIS, and secure authentication.</li>
-        <li>Designed and implemented approximately 60% of the backend RESTful APIs used across the applications. </li>
-        <li>Expanded into backend development with .NET: currently building new RESTful APIs and identifying and resolving bugs in existing APIs to support the company's mobile and web applications. </li>
-        <li>Conducted internal training on WSO2 API Manager and WSO2 Micro Integrator at the company's request to support upcoming integration projects. </li>
-      </ul>
-
-      <h4>ERP System for Employee Services</h4>
-      <ul>
-        <li>Displayed employee data, requests, attendance, and departure.</li>
-        <li>Submitting numerous request types including permissions, leave, overtime, delegation, advance, custody, etc.</li>
-        <li>Displaying salary identification letters in PDF format with easy download.</li>
-        <li>Fingerprint attendance/departure using location or Wi-Fi, depending on employee status.</li>
-        <li>Manager services to follow up employee attendance and requests with approval/rejection.</li>
-        <li>Deployed for multiple clients, used by 90% of employees.</li>
-      </ul>
-       <h5>Medex Application (Medical App)</h4>
-      <ul>
-        <li>Allows patients to view X-rays and test results, and download them as PDFs. </li>
-        <li>View appointments and doctors visited, chat with doctors, and view written prescriptions with usage instructions. </li>
-        <li>Track bills, insurance status, and insurance approvals and create Home visit requests. </li>
-        <li>Book or cancel appointments in person or online (immediate or scheduled via Zoom). </li>
-        <li>Integrated payments via PayTabs (card) and Apple Pay. </li>
-        <li>Push notifications for appointment reminders and offers. </li>
-        <li>Real-time patient tracking with step-by-step order/request status updates, delivered seamlessly through push notifications and live in-app status changes. </li>
-        <li>Doctor-side tracking for home visit requests, allowing the doctor to monitor assigned visits and share live location with the patient at regular intervals via background location services while en route. </li>
-        <li>Used by 85% of patients across multiple hospital clients (e.g., Adel Care, How). </li>
-      </ul>
-
-      <h3>Flutter Developer — Algoriza, Egypt (04/2021 – 06/2022)</h3>
-      <ul>
-        <li>Worked on e-commerce and chat apps.</li>
-        <li>Fixed issues in legacy apps.</li>
-        <li>Published apps on App Store and Google Play.</li>
-      </ul>
-
-      <h3>Junior Mobile Developer (Flutter - Android) — Betval, Egypt (03/2020 – 03/2021)</h3>
-      <ul>
-        <li>Designed responsive applications.</li>
-        <li>Handled Google Maps and Firebase notifications.</li>
-        <li>Solved issues in Android apps using Java and Kotlin.</li>
-        <li>Developed a personal Islamic app — <a href="https://play.google.com/store/apps/details?id=your.application.comfortable_zone" target="_blank">Play Store Link</a></li>
-      </ul>
-    </section>
-
-    <!-- Projects -->
-    <section id="projects">
-      <h2>Projects</h2>
-      <div class="projects">
-
-        <div class="project-card">
-          <img src="assets/sba.jpg" alt="SBA App">
-          <div class="info">
-            <h3>SBA App</h3>
-            <a href="https://apps.apple.com/us/app/sba-s/id6550906309" target="_blank">App Store</a><br>
-            <a href="https://play.google.com/store/apps/details?id=com.tanxe.servicessba" target="_blank">Play Store</a>
-          </div>
-        </div>
-
-        <div class="project-card">
-          <img src="assets/horizon.jpg" alt="REGA App">
-          <div class="info">
-            <h3>REGA App</h3>
-            <a href="https://apps.apple.com/us/app/rega-hc/id6741729697" target="_blank">App Store</a><br>
-            <a href="https://play.google.com/store/apps/details?id=sa.gov.rega.regaservices" target="_blank">Play Store</a>
-          </div>
-        </div>
-
-        <div class="project-card">
-          <img src="assets/horizon.jpg" alt="My Horizon App">
-          <div class="info">
-            <h3>My Horizon App</h3>
-            <a href="https://apps.apple.com/us/app/horizon-services/id6736877731" target="_blank">App Store</a><br>
-            <a href="https://play.google.com/store/apps/details?id=com.tanxe.horizonportal" target="_blank">Play Store</a>
-          </div>
-        </div>
-
-        <div class="project-card">
-          <img src="assets/medical app.jpg" alt="Medical App">
-          <div class="info">
-            <h3>Medex Medical App</h3>
-            <a href="https://apps.apple.com/us/app/adel-care-app/id6737806081" target="_blank">App Store</a>
-            <a href="https://play.google.com/store/apps/details?id=com.tanxe.adelmedical" target="_blank">Play Store</a>
-          </div>
-        </div>
-
-        <div class="project-card">
-          <img src="assets/mini pos.png" alt="Mini POS App">
-          <div class="info">
-            <h3>Mini POS</h3>
-            <a href="https://github.com/AhmedRezk1997/mini_pos" target="_blank">GitHub Repo</a>
-          </div>
-        </div>
-
-        <div class="project-card">
-          <img src="assets/hail.jpg" alt="My City - Hail Municipality">
-          <div class="info">
-            <h3>My City (Hail Municipality)</h3>
-            <a href="https://github.com/AhmedRezk1997/MyCity" target="_blank">GitHub Repo</a>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Core Skills -->
-    <section>
-      <h2>Core Skills</h2>
-      <ul>
-        <li><strong>Languages:</strong> Dart, Java, C#, SQL, HTML, CSS, Swift, JavaScript</li>
-        <li><strong>Backend : </strong> .NET (building and maintaining RESTful APIs), WSO2 API Manager, WSO2 Micro Integrator. </li>
-        <li><strong>Frameworks:</strong> Flutter, Android SDK, iOS, React Native</li>
-        <li><strong>Architecture:</strong> MVVM, Clean Architecture</li>
-        <li><strong>State Management:</strong> GetX, Provider, Bloc</li>
-        <li><strong>Tools:</strong> Firebase, REST APIs, Google Maps, ESRI Maps, Notifications, Xcode, Payment Integration</li>
-        <li><strong>Databases:</strong> Local DB, Firebase</li>
-        <li><strong>Deployment:</strong> App Store, Play Store, GitHub</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Soft Skills</h2>
-      <ul>
-        <li>Analytical, Service-Oriented, and Goal-Focused</li>
-        <li>Strong Communication and Collaboration Skills</li>
-        <li>Innovative Thinker and Decision Maker</li>
-        <li>Ability to learn new technologies</li>
-      </ul>
-    </section>
-
-    <!-- Certificates -->
-    <section id="certificates">
-      <h2>Certificates</h2>
-      <div class="projects">
-        <div class="project-card">
-          <img src="assets/Mobile Development Flutter.jpg" alt="Mobile Development Flutter">
-          <div class="info"><h3>Mobile Development Flutter</h3></div>
-        </div>
-        <div class="project-card">
-          <img src="assets/Mobile Application Testing.jpg" alt="Mobile Application Testing">
-          <div class="info"><h3>Mobile Application Testing</h3></div>
-        </div>
-        <div class="project-card">
-          <img src="assets/UI -UX design.jpg" alt="UI-UX Design">
-          <div class="info"><h3>UI/UX Design</h3></div>
-        </div>
-        <div class="project-card">
-          <img src="assets/Mobile Development Android.jpg" alt="Mobile Development Android">
-          <div class="info"><h3>Mobile Development Android</h3></div>
-        </div>
-      </div>
-    </section>
-    <section>
-      <h2>Additional Information</h2>
-      <ul>
-        <li>Military Status: Single</li>
-        <li>Birth Date: 01/09/1997</li>
-        <li>Education: Bachelor of Computers and Information — 2019</li>
-        <li>Languages: Arabic — Native, English — Very Good</li>
-      </ul>
-    </section>
-
+<header class="site-nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-mark">Ahmed<span>.</span>Rezk</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#experience">Experience</a>
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Riyadh, Saudi Arabia</p>
+        <h1 class="hero-title">Ahmed Rezk builds the Flutter apps and .NET APIs government agencies and hospitals run on.</h1>
+        <p class="hero-role">.NET Backend Developer &amp; Senior Mobile Developer (Flutter) — six years shipping production apps across government services, healthcare and point-of-sale.</p>
+        <p class="hero-lede">I take mobile products from architecture to App Store, and own the ASP.NET Core APIs behind them end to end. Recent work includes national real-estate and broadcasting services, hospital patient apps, and internal ERP tools used daily by hundreds of employees — with Arabic/English RTL-aware interfaces throughout.</p>
+        <div class="hero-stats">
+          <div class="stat"><b>6+ yrs</b><span>in production mobile &amp; backend dev</span></div>
+          <div class="stat"><b>10+</b><span>apps live on App Store &amp; Play</span></div>
+          <div class="stat"><b>65%</b><span>of a REST API system built solo</span></div>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="mailto:faragahmed689@gmail.com">Email me</a>
+          <a class="btn btn-ghost" href="https://wa.me/966542147968" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn btn-ghost" href="https://linkedin.com/in/ahmed-mohamed-rezk-farag-823153229" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-ghost" href="https://drive.google.com/file/d/1Ydkwy0EoOw7pbxbrZ0syB2hnH1vg4Zqf/view?usp=drive_link" target="_blank" rel="noopener">View CV</a>
+        </div>
+      </div>
+      <div class="phone-wrap">
+        <div class="phone">
+          <div class="phone-notch"></div>
+          <div class="phone-status"><span>9:41</span><span>●●●</span></div>
+          <div class="phone-screen" id="phoneScreen"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>About</h2>
+        <p>Bachelor of Computers &amp; Information, El Mansoura University, 2019</p>
+      </div>
+      <div class="about-body">
+        <p>I've spent the last six years building mobile apps for government and private clients — mostly in Flutter, with earlier work in native Java and Swift. Along the way that's meant handling everything from RESTful APIs and Firebase to GIS mapping, POS systems, biometric authentication and in-app payments.</p>
+        <p>I now work as both a .NET backend developer and senior Flutter developer — designing and building the ASP.NET Core Web APIs that power the same apps I ship, so I can own a feature from database to home screen. I use Git-based version control with regular code reviews, TFS CI/CD pipelines and Docker to keep builds and deployments smooth, and I've run internal WSO2 API Manager training for company staff three times.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="achievements">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Key achievements</h2>
+      </div>
+      <div class="skill-groups">
+        <div class="skill-group">
+          <h3>API implementation</h3>
+          <p style="color:var(--text-dim);font-size:0.92rem;">Delivered 65% of a REST API system now used by 90% of employees at client companies.</p>
+        </div>
+        <div class="skill-group">
+          <h3>Application launches</h3>
+          <p style="color:var(--text-dim);font-size:0.92rem;">Released 10+ mobile applications to production on both the App Store and Google Play.</p>
+        </div>
+        <div class="skill-group">
+          <h3>Map integration leadership</h3>
+          <p style="color:var(--text-dim);font-size:0.92rem;">Led the Google Maps integration across 5 separate projects.</p>
+        </div>
+        <div class="skill-group">
+          <h3>Internal training</h3>
+          <p style="color:var(--text-dim);font-size:0.92rem;">Facilitated 3 internal trainings on WSO2 API Manager for company staff.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Experience</h2>
+      </div>
+      <div class="timeline">
+
+        <div class="tl-item">
+          <div class="tl-head">
+            <span class="tl-role">.NET Backend Developer &amp; Senior Mobile Developer (Flutter)</span>
+            <span class="tl-dates">2022 — Present</span>
+          </div>
+          <div class="tl-company">Horizon Co. Ltd, Riyadh</div>
+          <ul>
+            <li>Independently engineered multiple full-scale Flutter apps for government and private-sector clients, from architecture through release, covering RESTful APIs, Firebase, Google Maps, payments, tracking, notifications, POS, ERP, GIS and biometric authentication.</li>
+            <li>Designed and built roughly 65% of the backend REST API system powering these applications with ASP.NET Core Web API, Entity Framework Core and SQL Server.</li>
+            <li>Own end-to-end delivery across 5+ production Flutter applications, from planning through App Store and Play Store release.</li>
+            <li>Use Git-based version control with regular code reviews, TFS CI/CD pipelines and Docker to streamline builds and deployments.</li>
+            <li>Ship Arabic/English, RTL-aware interfaces for government and enterprise clients across Saudi Arabia and Egypt.</li>
+            <li>Ran internal training on WSO2 API Manager and WSO2 Micro Integrator, three sessions total, to support upcoming integration projects.</li>
+          </ul>
+
+          <details class="subproject">
+            <summary>ERP System for Employee Services</summary>
+            <ul>
+              <li>Employee data, requests, attendance and departure in one place.</li>
+              <li>Handles permissions, leave, overtime, delegation, advance and custody requests.</li>
+              <li>Generates salary identification letters as downloadable PDFs.</li>
+              <li>Attendance and departure check-in via fingerprint, location or Wi-Fi, secured with password, pattern, fingerprint or face ID.</li>
+              <li>Manager tools to review and approve or reject attendance and requests.</li>
+              <li>Built over 65% of the system's REST APIs myself using ASP.NET Core Web API, Entity Framework Core and SQL Server, with JWT-secured endpoints in a layered architecture.</li>
+              <li>Deployed across multiple clients; used by roughly 90% of employees.</li>
+            </ul>
+          </details>
+
+          <details class="subproject">
+            <summary>Medex — Medical App</summary>
+            <ul>
+              <li>Patients view X-rays and test results, and download reports as PDFs.</li>
+              <li>Appointment history, doctor chat and prescriptions with usage instructions.</li>
+              <li>Bill and insurance tracking, plus home-visit requests.</li>
+              <li>In-person or Zoom appointments, booked or cancelled from the app.</li>
+              <li>Payments via PayTabs and Apple Pay.</li>
+              <li>Live status updates for orders and home visits, including the doctor's live location en route.</li>
+              <li>Built and maintained core backend services with ASP.NET Core Web API, Entity Framework Core and SQL Server — appointment scheduling, payments and real-time tracking endpoints, secured with JWT.</li>
+              <li>Used by roughly 85% of patients across hospital clients including Adel Care.</li>
+            </ul>
+          </details>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-head">
+            <span class="tl-role">Junior Mobile Developer</span>
+            <span class="tl-dates">2021 — 2022</span>
+          </div>
+          <div class="tl-company">Algoriza, Cairo, Egypt</div>
+          <ul>
+            <li>Collaborated with a team building e-commerce and chat applications, and helped fix issues in legacy systems.</li>
+            <li>Contributed to shipping 2 applications to production on the App Store and Google Play.</li>
+          </ul>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-head">
+            <span class="tl-role">Flutter Developer</span>
+            <span class="tl-dates">2020 — 2021</span>
+          </div>
+          <div class="tl-company">Betval, Cairo, Egypt</div>
+          <ul>
+            <li>Designed responsive UI layouts for 3+ mobile applications, keeping usability consistent across device sizes.</li>
+            <li>Handled Google Maps integration and push notifications using Firebase.</li>
+            <li>Resolved existing issues in Android applications using Java and Kotlin.</li>
+            <li>Built and maintained a personal app independently, taken from concept to App Store release.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Selected work</h2>
+        <p>10+ apps in production</p>
+      </div>
+      <div class="project-list">
+
+        <div class="project-row">
+          <div class="proj-icon" style="background-image:url('https://ahmedrezk1997.github.io/ahmed-rezk-portfolio/assets/sba.jpg')"></div>
+          <div>
+            <div class="proj-name">SBA App</div>
+            <p class="proj-desc">Government services app for the Saudi Broadcasting Authority, handling requests and account access end to end.</p>
+          </div>
+          <div class="proj-links">
+            <a class="pill" href="https://apps.apple.com/us/app/sba-s/id6550906309" target="_blank" rel="noopener">App Store</a>
+            <a class="pill" href="https://play.google.com/store/apps/details?id=com.tanxe.servicessba" target="_blank" rel="noopener">Play Store</a>
+          </div>
+        </div>
+
+        <div class="project-row">
+          <div class="proj-icon" style="background-image:url('https://ahmedrezk1997.github.io/ahmed-rezk-portfolio/assets/horizon.jpg')"></div>
+          <div>
+            <div class="proj-name">REGA App</div>
+            <p class="proj-desc">Government services app for Saudi Arabia's Real Estate General Authority.</p>
+          </div>
+          <div class="proj-links">
+            <a class="pill" href="https://apps.apple.com/us/app/rega-hc/id6741729697" target="_blank" rel="noopener">App Store</a>
+            <a class="pill" href="https://play.google.com/store/apps/details?id=sa.gov.rega.regaservices" target="_blank" rel="noopener">Play Store</a>
+          </div>
+        </div>
+
+        <div class="project-row">
+          <div class="proj-icon" style="background-image:url('https://ahmedrezk1997.github.io/ahmed-rezk-portfolio/assets/horizon.jpg')"></div>
+          <div>
+            <div class="proj-name">My Horizon App</div>
+            <p class="proj-desc">Company self-service portal covering HR, requests and internal workflows.</p>
+          </div>
+          <div class="proj-links">
+            <a class="pill" href="https://apps.apple.com/us/app/horizon-services/id6736877731" target="_blank" rel="noopener">App Store</a>
+            <a class="pill" href="https://play.google.com/store/apps/details?id=com.tanxe.horizonportal" target="_blank" rel="noopener">Play Store</a>
+          </div>
+        </div>
+
+        <div class="project-row">
+          <div class="proj-icon" style="background-image:url('https://ahmedrezk1997.github.io/ahmed-rezk-portfolio/assets/medical%20app.jpg')"></div>
+          <div>
+            <div class="proj-name">Medex — Medical App</div>
+            <p class="proj-desc">Patient app for hospital networks: records, appointments, billing and live tracking.</p>
+          </div>
+          <div class="proj-links">
+            <a class="pill" href="https://apps.apple.com/us/app/adel-care-app/id6737806081" target="_blank" rel="noopener">App Store</a>
+            <a class="pill" href="https://play.google.com/store/apps/details?id=com.tanxe.adelmedical" target="_blank" rel="noopener">Play Store</a>
+          </div>
+        </div>
+
+        <div class="project-row">
+          <div class="proj-icon" style="background-image:url('https://ahmedrezk1997.github.io/ahmed-rezk-portfolio/assets/mini%20pos.png')"></div>
+          <div>
+            <div class="proj-name">Mini POS</div>
+            <p class="proj-desc">Ongoing point-of-sale project for small businesses: invoice returns, Bluetooth/Wi-Fi/cable thermal printing, and a custom fix for Arabic-language printing.</p>
+          </div>
+          <div class="proj-links">
+            <a class="pill" href="https://github.com/AhmedRezk1997/mini_pos" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+
+        <div class="project-row">
+          <div class="proj-icon" style="background-image:url('https://ahmedrezk1997.github.io/ahmed-rezk-portfolio/assets/hail.jpg')"></div>
+          <div>
+            <div class="proj-name">My City — Hail Municipality</div>
+            <p class="proj-desc">Municipal services app for the city of Hail, covering resident requests and GIS.</p>
+          </div>
+          <div class="proj-links">
+            <a class="pill" href="https://github.com/AhmedRezk1997/MyCity" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Skills</h2>
+      </div>
+      <div class="skill-groups">
+        <div class="skill-group">
+          <h3>Languages</h3>
+          <div class="tag-row">
+            <span class="tag">Dart</span><span class="tag">C#</span><span class="tag">Java</span>
+            <span class="tag">Swift</span><span class="tag">JavaScript</span><span class="tag">SQL</span>
+            <span class="tag">HTML/CSS</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Frameworks &amp; platforms</h3>
+          <div class="tag-row">
+            <span class="tag">Flutter</span><span class="tag">Android SDK</span>
+            <span class="tag">iOS</span><span class="tag">React Native</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Backend</h3>
+          <div class="tag-row">
+            <span class="tag">ASP.NET Core Web API</span><span class="tag">Entity Framework Core</span>
+            <span class="tag">SQL Server</span><span class="tag">JWT Auth</span>
+            <span class="tag">WSO2 API Manager</span><span class="tag">WSO2 Micro Integrator</span>
+            <span class="tag">Postman</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Architecture &amp; state</h3>
+          <div class="tag-row">
+            <span class="tag">MVVM</span><span class="tag">Clean Architecture</span>
+            <span class="tag">Layered Architecture</span>
+            <span class="tag">GetX</span><span class="tag">Provider</span><span class="tag">Bloc</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Integrations</h3>
+          <div class="tag-row">
+            <span class="tag">Firebase</span><span class="tag">Google &amp; ESRI Maps</span>
+            <span class="tag">Push Notifications</span><span class="tag">Payment Gateways</span>
+            <span class="tag">Biometric Auth</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Delivery &amp; DevOps</h3>
+          <div class="tag-row">
+            <span class="tag">App Store Connect</span><span class="tag">Play Console</span>
+            <span class="tag">GitHub</span><span class="tag">TFS</span>
+            <span class="tag">CI/CD</span><span class="tag">Docker</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Software</h3>
+          <div class="tag-row">
+            <span class="tag">Visual Studio</span><span class="tag">Android Studio</span>
+            <span class="tag">Xcode</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certificates">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Certificates</h2>
+      </div>
+      <div class="cert-row" id="certRow">
+        <div class="cert-item" data-full="https://ahmedrezk1997.github.io/ahmed-rezk-portfolio/assets/Mobile%20Development%20Flutter.jpg">
+          <img src="https://ahmedrezk1997.github.io/ahmed-rezk-portfolio/assets/Mobile%20Development%20Flutter.jpg" alt="Mobile Development Flutter certificate" loading="lazy">
+          <p>Mobile Development — Flutter</p>
+        </div>
+        <div class="cert-item" data-full="https://ahmedrezk1997.github.io/ahmed-rezk-portfolio/assets/Mobile%20Application%20Testing.jpg">
+          <img src="https://ahmedrezk1997.github.io/ahmed-rezk-portfolio/assets/Mobile%20Application%20Testing.jpg" alt="Mobile Application Testing certificate" loading="lazy">
+          <p>Mobile Application Testing</p>
+        </div>
+        <div class="cert-item" data-full="https://ahmedrezk1997.github.io/ahmed-rezk-portfolio/assets/UI%20-UX%20design.jpg">
+          <img src="https://ahmedrezk1997.github.io/ahmed-rezk-portfolio/assets/UI%20-UX%20design.jpg" alt="UI/UX Design certificate" loading="lazy">
+          <p>UI/UX Design</p>
+        </div>
+        <div class="cert-item" data-full="https://ahmedrezk1997.github.io/ahmed-rezk-portfolio/assets/Mobile%20Development%20Android.jpg">
+          <img src="https://ahmedrezk1997.github.io/ahmed-rezk-portfolio/assets/Mobile%20Development%20Android.jpg" alt="Mobile Development Android certificate" loading="lazy">
+          <p>Mobile Development — Android</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact-inner">
+        <h2>Building something for mobile? Let's talk.</h2>
+        <div class="contact-links">
+          <a href="mailto:faragahmed689@gmail.com">faragahmed689@gmail.com</a>
+          <a href="https://wa.me/966542147968" target="_blank" rel="noopener">WhatsApp — +966 54 214 7968</a>
+          <a href="https://linkedin.com/in/ahmed-mohamed-rezk-farag-823153229" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <div class="foot-note">
+        <span>Ahmed Rezk — .NET Backend &amp; Senior Flutter Developer, Riyadh</span>
+        <span>Arabic — native · English — professional working proficiency</span>
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+<div class="lightbox" id="lightbox">
+  <img src="" alt="" id="lightboxImg">
+</div>
+
+<script>
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen);
+  });
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  // Hero phone: populate home screen with project icons, staggered fade-in
+  const icons = [
+    'https://ahmedrezk1997.github.io/ahmed-rezk-portfolio/assets/sba.jpg',
+    'https://ahmedrezk1997.github.io/ahmed-rezk-portfolio/assets/horizon.jpg',
+    'https://ahmedrezk1997.github.io/ahmed-rezk-portfolio/assets/medical%20app.jpg',
+    'https://ahmedrezk1997.github.io/ahmed-rezk-portfolio/assets/mini%20pos.png',
+    'https://ahmedrezk1997.github.io/ahmed-rezk-portfolio/assets/hail.jpg',
+    'https://ahmedrezk1997.github.io/ahmed-rezk-portfolio/assets/profile.jpg',
+    'https://ahmedrezk1997.github.io/ahmed-rezk-portfolio/assets/sba.jpg',
+    'https://ahmedrezk1997.github.io/ahmed-rezk-portfolio/assets/horizon.jpg',
+  ];
+  const screen = document.getElementById('phoneScreen');
+  icons.forEach((src, i) => {
+    const div = document.createElement('div');
+    div.className = 'app-icon';
+    div.style.backgroundImage = `url('${src}')`;
+    div.style.animationDelay = (i * 0.08) + 's';
+    screen.appendChild(div);
+  });
+
+  // Certificate lightbox
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  document.querySelectorAll('.cert-item').forEach(item => {
+    item.addEventListener('click', () => {
+      lightboxImg.src = item.dataset.full;
+      lightbox.classList.add('open');
+    });
+  });
+  lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') lightbox.classList.remove('open');
+  });
+</script>
 
 </body>
 </html>
